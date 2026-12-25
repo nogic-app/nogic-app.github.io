@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nogic V1.3.0: Cite or refuse</title>
+<meta name="description" content="A local-first AI colleague for landscape architecture. It runs on Windows, cites its sources for law and plants, and refuses calmly when the data is missing.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nogic-app.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nogic">
+<meta property="og:title" content="Nogic V1.3.0: Cite or refuse">
+<meta property="og:description" content="A local-first AI colleague for landscape architecture. It runs on Windows, cites its sources for law and plants, and refuses calmly when the data is missing.">
+<meta property="og:url" content="https://nogic-app.github.io/">
+<meta property="og:image" content="https://nogic-app.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23171B1E'/%3E%3Cpath d='M8 24C6 14 13 7 25 6c0 12-6 19-17 18z' fill='%239DBA9F'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nogic","softwareVersion":"1.3.0","operatingSystem":"Windows 10/11 x64","applicationCategory":"UtilitiesApplication","license":"GPL-3.0","downloadUrl":"https://github.com/nogic-app/nogic/releases/latest","url":"https://nogic-app.github.io/","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+<style>
+@font-face{font-family:"Instrument Sans";src:url(assets/fonts/InstrumentSans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Outfit";src:url(assets/fonts/Outfit.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#171B1E;--surface:#1E2327;--surface-2:#242A2E;--border:#323A3F;--strong:#4A5459;--text:#ECEBE4;--muted:#A9B1AB;--accent:#9DBA9F;--accent-strong:#B5CCB6;--on:#1E2327;--radius:2px;--max:1120px;--sans:"Instrument Sans","Outfit",system-ui,"Inter",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#F6F4EC;--surface:#EDEADF;--surface-2:#FFF;--border:#D9D5C3;--strong:#B9B49F;--text:#1E2327;--muted:#4F5A54;--accent:#3F5E45;--accent-strong:#314A36;--on:#FFF}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:var(--accent-strong)}
+:focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px}
+.w{max-width:var(--max);margin:0 auto;padding:0 24px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:var(--accent);color:var(--on);padding:10px 16px}.skip:focus{top:12px;color:var(--on)}
+header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border);background:var(--bg);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo img{width:108px;height:36px;object-fit:contain}
+header nav ul{display:flex;gap:28px;list-style:none}header nav a{color:var(--muted);text-decoration:none;font-size:15px}header nav a:hover{color:var(--text)}
+#menu{display:none}
+.eb{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-weight:500;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(56px,8vw,100px);line-height:.98;letter-spacing:-.04em;margin:20px 0 28px}h1 em{color:var(--accent);font-style:italic;font-weight:400}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:28px;max-width:20ch}
+h3{font-size:20px;margin-bottom:12px}
+.hero{padding-block:88px 72px;align-items:center}.hero>div{grid-column:span 5}.hero>figure{grid-column:span 7}
+.lede{font-size:19px;color:var(--muted);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:1px solid var(--strong);border-radius:var(--radius);background:transparent;color:var(--text);font:600 15px var(--sans);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent);color:var(--text)}
+.pri{background:var(--accent);border-color:var(--accent);color:var(--on)}.pri:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on)}
+.meta{font:12px/1.8 var(--mono);color:var(--muted)}
+.shot{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.shot img{width:100%;height:100%;object-fit:contain;color:var(--muted);font-size:14px}
+figcaption{font:12px/1.6 var(--mono);color:var(--muted);padding-top:10px}
+.sec{border-block:1px solid var(--border);background:var(--surface)}
+.sec .g{padding-block:24px}.sec p.eb{grid-column:span 3;color:var(--accent)}.sec p+p{grid-column:span 9;font-size:15px}
+section{border-bottom:1px solid var(--border)}
+section>.g{padding-block:88px}.side{grid-column:span 3}.main{grid-column:span 9;min-width:0}
+.main>p{max-width:64ch;color:var(--muted)}.main>p+*{margin-top:28px}
+.cards,.steps,.shots{display:grid;gap:16px;list-style:none}
+.cards{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(4,1fr)}.shots{grid-template-columns:repeat(2,1fr);gap:32px 24px}
+.card,.steps li{border:1px solid var(--border);border-radius:var(--radius);padding:24px;background:var(--surface);font-size:15px;transition:transform .15s,border-color .15s}
+.card:hover,.steps li:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card p{color:var(--muted)}
+.note{margin-top:24px;border-left:2px solid var(--accent);padding-left:16px;max-width:64ch;color:var(--muted);font-size:15px}
+.list{list-style:none;border-top:1px solid var(--border);margin-bottom:24px}.list li{border-bottom:1px solid var(--border);padding:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{border-bottom:1px solid var(--border);padding:12px 16px 12px 0;text-align:left;vertical-align:top}
+thead th{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}tbody th{font-weight:600}
+td{color:var(--muted)}code,.m{font-family:var(--mono);font-size:.88em}
+.wide{margin-top:28px}
+.steps b{display:block;font:500 12px var(--mono);color:var(--accent);margin-bottom:24px}.steps h3{margin-bottom:6px}.steps p{color:var(--muted)}
+.inst{padding-left:20px}.inst li{padding:6px 0}
+.term{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:24px 0}
+.term div{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-bottom:1px solid var(--border)}
+.term .btn{min-height:32px;padding:4px 14px;font-size:13px}
+pre{padding:16px;overflow-x:auto;font:13px/1.9 var(--mono)}
+.strip{border-bottom:1px solid var(--border);padding-block:40px}
+.strip p+p{margin-top:8px}.small{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);list-style:none}
+.stats li{padding:40px 24px;border-left:1px solid var(--border);color:var(--muted);font:12px var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.stats b{display:block;font:500 56px/1.1 var(--sans);color:var(--text);letter-spacing:-.03em}
+footer{padding:64px 0 40px;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:48px}.cols h2{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}.cols ul{list-style:none}.cols a{color:var(--text);text-decoration:none;display:inline-block;padding:3px 0}.cols a:hover{color:var(--accent)}
+.fine{border-top:1px solid var(--border);padding-top:20px;color:var(--muted);font-size:13px}
+@media (max-width:900px){
+.hero>div,.hero>figure,.side,.main,.sec p.eb,.sec p+p{grid-column:1/-1}
+.hero{row-gap:48px;padding-top:56px}.sec .g,section>.g{padding-inline:24px}.side{margin-bottom:20px}.sec .g{row-gap:8px}
+section>.g{padding-block:56px}
+.cards{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}
+.js #menu{display:inline-flex;min-height:40px}
+header nav ul{flex-wrap:wrap;gap:16px;padding-bottom:12px}.bar{flex-wrap:wrap}
+.js header nav{display:none;width:100%}.js header nav.open{display:block}.js header nav ul{flex-direction:column;gap:0;border-top:1px solid var(--border)}.js header nav a{display:block;padding:10px 0}
+}
+@media (max-width:600px){
+.shots,.steps{grid-template-columns:1fr}.stats,.cols{grid-template-columns:repeat(2,1fr)}
+thead{display:none}tr,tbody th,td{display:block}tr{border-bottom:1px solid var(--border);padding:12px 0}th,td{border:0}tbody th,td{padding:2px 0}
+td::before{content:attr(data-l) ": ";font:11px var(--mono);text-transform:uppercase}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.card:hover,.steps li:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="w bar">
+<a class="logo" href="./" aria-label="Nogic home"><picture><source srcset="assets/nogic-logo-light.png" media="(prefers-color-scheme: light)"><img src="assets/nogic-logo-dark.png" alt="Nogic" width="108" height="36"></picture></a>
+<button class="btn" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Primary"><ul><li><a href="#contract">The contract</a></li><li><a href="#features">Features</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#install">Install</a></li><li><a href="https://github.com/nogic-app/nogic/blob/main/docs/DOCUMENTATION.md">Docs</a></li><li><a href="https://github.com/nogic-app/nogic">GitHub</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section aria-labelledby="hero-h"><div class="w g hero">
+<div><p class="eb">NOGIC / V1.3.0</p><h1 id="hero-h">Cite or <em>refuse</em>.</h1>
+<p class="lede">A local-first AI colleague for landscape architecture. It runs entirely on your Windows machine, answers about law and plants from sources you give it, and refuses calmly when the data isn't there.</p>
+<div class="cta"><a class="btn pri" href="https://github.com/nogic-app/nogic/releases/download/v1.3.0/Nogic_1.3.0_x64-setup.exe">Download V1.3.0 for Windows</a><a class="btn" href="https://github.com/nogic-app/nogic">View source on GitHub</a></div>
+<p class="meta">235 MB · GPL-3.0 · Windows 10/11 x64 · Requires Ollama</p></div>
+<figure class=""><div class="shot" style="aspect-ratio:16/10"><img src="assets/hero.png" alt="Nogic workspace: the welcome screen with three prompt cards" width="16" height="10"></div><figcaption>The workspace on first open</figcaption></figure>
+</div></section>
+<aside class="sec" aria-label="Security notice"><div class="w g"><p class="eb">SECURITY</p><p>Official downloads only. Releases live on <a href="https://github.com/nogic-app/nogic/releases/latest">GitHub Releases</a>. The installer isn't code-signed yet, so Windows SmartScreen warns the first time you run it: <strong>More info → Run anyway</strong>. The auto-update manifest is signed. Not us: nogic.dev and the 'Nogic' VS Code extension are unrelated projects — this is the desktop app.</p></div></aside>
+<section id="contract" aria-labelledby="contract-h"><div class="w g"><div class="side"><p class="eb">01 / THE CONTRACT</p></div><div class="main"><h2 id="contract-h">Every answer points back to something you can check.</h2><div class="cards"><article class="card"><h3>Law</h3><p>Ask about a setback rule. You get the quoted article and a clickable PDF page. If the law isn't loaded: a calm refusal, and <code>/add-law</code> to add PDFs.</p></article><article class="card"><h3>Plants</h3><p>Ask for planting candidates. You get rows from a verified table with a source URL and a verbatim quote per field. If the species isn't in the table: a calm refusal, <code>/add-plant</code>, and a GBIF fallback.</p></article><article class="card"><h3>Weather &amp; site</h3><p>Ask about the weather or a site. You get a live Open-Meteo card (CC BY 4.0) or an OSMnx walkability analysis (ODbL). Offline: a calm refusal.</p></article></div><p class="note">Law libraries ship empty in every region by design. Add your own PDFs. Nothing is sent anywhere to answer.</p></div></div></section>
+<section id="features" aria-labelledby="features-h"><div class="w g"><div class="side"><p class="eb">02 / WHAT'S NEW</p></div><div class="main"><h2 id="features-h">New in V1.3.0</h2><ul class="list"><li>Region-neutral defaults — OS locale + timezone detection, confirmed once; law libraries ship empty in every region by design.</li><li>219 verified plants with per-field provenance (up from 100).</li><li>Four document formats — PPTX, PDF, Word, Excel — 20 template variants per format, charts grounded in retrieved data, plant-card grids, mood boards, Wikimedia photos with attribution, procedural art offline.</li><li>Seven workers with installed-model fallbacks — Supervisor, Router, Librarian, Architect, Judge, Scout, Scribe.</li><li>18 languages, right-to-left Arabic and Persian, left-to-right Hindi and the rest.</li><li>Error hardening — missing model, empty library, or Ollama offline each resolve to a calm next step; the crash screen's Reload restores the last database backup.</li><li>Signed auto-update from the GitHub release manifest.</li></ul><p><a href="https://github.com/nogic-app/nogic/releases/tag/v1.3.0">Full release notes →</a></p></div></div></section>
+<section id="workers" aria-labelledby="workers-h"><div class="w g"><div class="side"><p class="eb">03 / SEVEN WORKERS</p></div><div class="main"><h2 id="workers-h">One job each, all on your machine.</h2><table><caption class="sr">Seven workers and their default models</caption><thead><tr><th scope="col">Worker</th><th scope="col">Default model</th><th scope="col">Does</th></tr></thead><tbody><tr><th scope="row">Supervisor</th><td data-l="Default model"><span class="m">qwen3.5:4b</span></td><td data-l="Does">Drafts answers, plans decks</td></tr><tr><th scope="row">Router</th><td data-l="Default model"><span class="m">qwen3:1.7b</span></td><td data-l="Does">Classifies intent</td></tr><tr><th scope="row">Architect</th><td data-l="Default model"><span class="m">qwen2.5-coder:7b</span></td><td data-l="Does">Structured output, documents, PPTX content</td></tr><tr><th scope="row">Judge</th><td data-l="Default model"><span class="m">qwen3:4b</span></td><td data-l="Does">Validates retrieved context, reranks</td></tr><tr><th scope="row">Scout</th><td data-l="Default model"><span class="m">lfm3-vl:2b</span></td><td data-l="Does">Reads images: attachments, Wikimedia candidates</td></tr><tr><th scope="row">Scribe</th><td data-l="Default model"><span class="m">faster-whisper</span></td><td data-l="Does">Transcribes audio</td></tr><tr><th scope="row">Librarian</th><td data-l="Default model"><span class="m">nomic-embed-text</span></td><td data-l="Does">Embeddings for semantic cache and prompt matching</td></tr></tbody></table><p class="note">Every worker falls back to an installed model. Nothing is downloaded for you.</p></div></div></section>
+<section id="documents" aria-labelledby="documents-h"><div class="w g"><div class="side"><p class="eb">04 / DOCUMENTS</p></div><div class="main"><h2 id="documents-h">Four formats. Twenty templates each.</h2><p>PPTX, PDF, Word, Excel. Client Summary, Client Pitch, Site Analysis, Plant Palette, Maintenance Plan, Checklist, Legal Reference… auto-detected from the prompt. Charts are grounded in retrieved data; plant cards and mood boards are rendered locally; photos carry attribution; offline falls back to procedural visuals.</p><figure class="wide"><div class="shot" style="aspect-ratio:1652/1006"><img src="assets/pptx-slide.png" alt="Generated PPTX slide titled Safety Zones and Clearance over abstract background art" width="1652" height="1006" loading="lazy"></div><figcaption>A generated PPTX slide with procedural background art</figcaption></figure></div></div></section>
+<section id="screenshots" aria-labelledby="screenshots-h"><div class="w g"><div class="side"><p class="eb">05 / SCREENSHOTS</p></div><div class="main"><h2 id="screenshots-h">Inside the app</h2><div class="shots"><figure class=""><div class="shot" style="aspect-ratio:1200/801"><img src="assets/region-confirm.png" alt="Settings → General: your region" width="1200" height="801" loading="lazy"></div><figcaption>Settings → General: your region</figcaption></figure><figure class=""><div class="shot" style="aspect-ratio:1200/801"><img src="assets/settings-region.png" alt="Your region dialog" width="1200" height="801" loading="lazy"></div><figcaption>Your region dialog</figcaption></figure><figure class=""><div class="shot" style="aspect-ratio:1200/801"><img src="assets/chat-plant-answer.png" alt="Chat with a cited plant answer" width="1200" height="801" loading="lazy"></div><figcaption>Chat with a cited plant answer</figcaption></figure><figure class=""><div class="shot" style="aspect-ratio:1200/801"><img src="assets/weather-card.png" alt="Weather card (Open-Meteo, CC BY 4.0)" width="1200" height="801" loading="lazy"></div><figcaption>Weather card (Open-Meteo, CC BY 4.0)</figcaption></figure><figure class=""><div class="shot" style="aspect-ratio:1200/800"><img src="assets/quality-mode.png" alt="Quality mode" width="1200" height="800" loading="lazy"></div><figcaption>Quality mode</figcaption></figure><figure class=""><div class="shot" style="aspect-ratio:1200/801"><img src="assets/model-advisor.png" alt="Model Advisor combos" width="1200" height="801" loading="lazy"></div><figcaption>Model Advisor combos</figcaption></figure></div></div></div></section>
+<section id="how" aria-labelledby="how-h"><div class="w g"><div class="side"><p class="eb">06 / HOW IT WORKS</p></div><div class="main"><h2 id="how-h">Local retrieval, then an honest answer.</h2><p>Tauri desktop shell · Python sidecar over stdio JSON-RPC · SQLite · Ollama on <code>127.0.0.1:11434</code>. Retrieval is local: FTS5 for law, a TF-IDF LA corpus, a provenance-checked plant table. No vector database, no silent web fallback.</p><ol class="steps"><li><b>STEP 1</b><h3>Ask</h3><p>A question, a document, or a site.</p></li><li><b>STEP 2</b><h3>Route</h3><p>Router classifies: law, plant, site, general.</p></li><li><b>STEP 3</b><h3>Retrieve</h3><p>Local FTS5 / plant table / LA corpus.</p></li><li><b>STEP 4</b><h3>Answer or refuse</h3><p>With citations, or a calm refusal.</p></li></ol></div></div></section>
+<section id="install" aria-labelledby="install-h"><div class="w g"><div class="side"><p class="eb">07 / INSTALL</p></div><div class="main"><h2 id="install-h">Install on Windows</h2><ol class="inst"><li>Download <a href="https://github.com/nogic-app/nogic/releases/download/v1.3.0/Nogic_1.3.0_x64-setup.exe"><code>Nogic_1.3.0_x64-setup.exe</code></a> from <a href="https://github.com/nogic-app/nogic/releases/latest">GitHub Releases</a>.</li><li>Use Windows 10/11 x64.</li><li>Have Ollama running on <code>127.0.0.1:11434</code>.</li><li>SmartScreen will warn on first run: More info → Run anyway.</li><li>Verify the download in PowerShell, with <code>SHA256SUMS</code> from the release in the same folder. The two hashes must match.</li></ol>
+<div class="term"><div><span class="eb">PowerShell</span><button class="btn" id="copy" type="button" aria-live="polite">Copy</button></div><pre tabindex="0"><code id="cmd">(Get-FileHash .\Nogic_1.3.0_x64-setup.exe -Algorithm SHA256).Hash.ToLower()
+Select-String -Path .\SHA256SUMS -Pattern Nogic_1.3.0_x64-setup.exe -SimpleMatch</code></pre></div>
+<p><strong>First launch:</strong> 7-step onboarding — name → local models → choose a model → laws → region → smart features → quality mode.</p></div></div></section>
+<section id="privacy" aria-labelledby="privacy-h"><div class="w g"><div class="side"><p class="eb">08 / WHAT LEAVES YOUR COMPUTER</p></div><div class="main"><h2 id="privacy-h">Every network call, listed.</h2><table><caption class="sr">Network destinations by feature</caption><thead><tr><th scope="col">Feature</th><th scope="col">Destination</th></tr></thead><tbody><tr><th scope="row">Model calls</th><td data-l="Destination"><code>127.0.0.1:11434</code> (never leaves the machine)</td></tr><tr><th scope="row">Weather</th><td data-l="Destination"><code>api.open-meteo.com</code></td></tr><tr><th scope="row">GBIF</th><td data-l="Destination"><code>api.gbif.org</code></td></tr><tr><th scope="row"><code>/site</code></th><td data-l="Destination">Nominatim + Overpass (OpenStreetMap)</td></tr><tr><th scope="row">Web fallback (on by default; Settings → Advanced)</th><td data-l="Destination">Web search; results labelled Unverified Web Result and never mixed with local citations</td></tr><tr><th scope="row">PPTX photos</th><td data-l="Destination"><code>commons.wikimedia.org</code></td></tr><tr><th scope="row">Settings → About</th><td data-l="Destination"><code>api.github.com</code></td></tr><tr><th scope="row">Auto-update</th><td data-l="Destination"><code>releases/latest/download/latest.json</code></td></tr></tbody></table><p class="note">No telemetry, no analytics, no accounts.</p></div></div></section>
+<section id="limitations" aria-labelledby="limitations-h"><div class="w g"><div class="side"><p class="eb">09 / LIMITATIONS</p></div><div class="main"><h2 id="limitations-h">What it does not do well yet</h2><ul class="list"><li>Windows-only.</li><li>Ollama required.</li><li>Law library empty by design.</li><li>219 of 300 plants (81 pending — RHS/Kew bot protection).</li><li>Subconscious background learning off by default until a soak test.</li><li>PDF/Word may run longer than a "one-page" ask.</li><li>The interactive PPTX pause card stays visible during the pipeline tail.</li><li>A second chat delete may be blocked until restart (V1.3.1).</li><li>Weather follow-up questions in French can fail.</li><li>The sidecar can stall under load.</li><li>14 files exceed the 300-line budget.</li></ul><p><a href="https://github.com/nogic-app/nogic/blob/main/docs/LIMITATIONS.md">Read docs/LIMITATIONS.md →</a></p></div></div></section>
+<section class="strip" aria-label="Evaluation"><div class="w g"><div class="side"><p class="eb">EVALUATION</p></div><div class="main"><p><strong>Universal 90% (9/10) · Data-dependent 100% (15/15) · 400 golden cases · 240 universal / 160 data-dependent.</strong></p><p class="small">The two percentages come from bounded runs. Five chart-heavy document tests are skipped for the 1.7B eval model and verified manually with qwen3.5:4b. Full 400-case run queued.</p></div></div></section>
+<section aria-label="At a glance"><ul class="w stats"><li><b>219</b>plants</li><li><b>7</b>workers</li><li><b>18</b>languages</li><li><b>4</b>formats</li></ul></section>
+</main>
+<footer><div class="w"><div class="cols"><nav aria-label="Product links"><h2>Product</h2><ul><li><a href="#contract">The contract</a></li><li><a href="#features">Features</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#install">Install</a></li></ul></nav><nav aria-label="Docs links"><h2>Docs</h2><ul><li><a href="https://github.com/nogic-app/nogic/blob/main/docs/DOCUMENTATION.md">User manual</a></li><li><a href="https://github.com/nogic-app/nogic/blob/main/docs/LIMITATIONS.md">Limitations</a></li><li><a href="https://github.com/nogic-app/nogic/blob/main/docs/release-notes/V1.3.0.md">Release notes</a></li><li><a href="https://github.com/nogic-app/nogic/blob/main/DECISIONS.md">Decision records</a></li><li><a href="https://github.com/nogic-app/nogic/blob/main/DESIGN.md">Design system</a></li><li><a href="https://github.com/nogic-app/nogic/blob/main/docs/LEGAL_SAFETY.md">Legal safety</a></li><li><a href="https://github.com/nogic-app/nogic/blob/main/docs/THIRD_PARTY_LICENSES.md">Third-party licenses</a></li></ul></nav><nav aria-label="Community links"><h2>Community</h2><ul><li><a href="https://github.com/nogic-app/nogic">GitHub</a></li><li><a href="https://github.com/nogic-app/nogic/issues">Issues</a></li><li><a href="https://github.com/nogic-app/nogic/releases">Releases</a></li></ul></nav><nav aria-label="License links"><h2>License</h2><ul><li><a href="https://github.com/nogic-app/nogic/blob/main/LICENSE">GPL-3.0</a></li></ul></nav></div><div class="fine"><p>Not us: nogic.dev and the "Nogic" VS Code extension are unrelated projects.</p><p>Built with Tauri, React, Python, SQLite, Ollama. © <span id="year">2026</span> Nogic.</p></div></div></footer>
+<script>
+(function(){var d=document,$=function(i){return d.getElementById(i)},m=$('menu'),n=$('nav'),c=$('copy');
+d.documentElement.className='js';
+function set(o){n.classList.toggle('open',o);m.setAttribute('aria-expanded',o)}
+m.onclick=function(){set(!n.classList.contains('open'))};
+n.onclick=function(e){if(e.target.tagName==='A')set(false)};
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus()}});
+function done(t){c.textContent=t;setTimeout(function(){c.textContent='Copy'},1600)}
+function old(){var r=d.createRange(),s=getSelection(),ok=false;r.selectNodeContents($('cmd'));s.removeAllRanges();s.addRange(r);try{ok=d.execCommand('copy')}catch(e){}done(ok?'Copied':'Press Ctrl+C')}
+c.onclick=function(){navigator.clipboard?navigator.clipboard.writeText($('cmd').textContent).then(function(){done('Copied')},old):old()};
+$('year').textContent=new Date().getFullYear()})();
+</script>
+</body>
+</html>
